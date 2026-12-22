@@ -1,0 +1,181 @@
+{
+  "aktifKullaniciId": "k-1",
+  "uyeler": [
+    {
+      "id": "k-1",
+      "ad": "Aslı Bayram",
+      "kisaAd": "AB",
+      "eposta": "asli.bayram@ogrenci.edu.tr",
+      "rol": "yonetici"
+    },
+    {
+      "id": "k-2",
+      "ad": "Mert Kaya",
+      "kisaAd": "MK",
+      "eposta": "mert.kaya@ogrenci.edu.tr",
+      "rol": "duzenleyici"
+    },
+    {
+      "id": "k-3",
+      "ad": "Deniz Yılmaz",
+      "kisaAd": "DY",
+      "eposta": "deniz.yilmaz@ogrenci.edu.tr",
+      "rol": "goruntuleyici"
+    }
+  ],
+  "projeler": [
+    {
+      "id": "p-1",
+      "baslik": "CEN303 Web Final Projesi",
+      "aciklama": "Öğrenci projeleri için metin planı ve SVG dallı harita senkronizasyon uygulaması.",
+      "teslimTarihi": "2026-12-24",
+      "dugumler": [
+        {
+          "id": "d-1",
+          "ustId": null,
+          "baslik": "Arayüz ve Anlamsal İskelet",
+          "tur": "ana",
+          "atananId": "k-1",
+          "not": "Beş sayfa için tek CSS dosyası ve mobile-first grid yerleşimi hazırlandı.",
+          "altGorevler": [
+            { "metin": "Ortak sol menü ve üst şerit yapısını kur", "bitti": true },
+            { "metin": "Aydınlık ve karanlık tema değişkenlerini tanımla", "bitti": true },
+            { "metin": "Mobil ve tablet kırılma noktalarını test et", "bitti": true }
+          ]
+        },
+        {
+          "id": "d-2",
+          "ustId": null,
+          "baslik": "Veri ve Dallı Harita",
+          "tur": "ana",
+          "atananId": "k-2",
+          "not": "SVG eğrileri getBoundingClientRect() ile çizilecek.",
+          "altGorevler": [
+            { "metin": "data/projeler.json şemasını oluştur", "bitti": true },
+            { "metin": "SVG kübik Bezier bağlantı yollarını çiz", "bitti": true },
+            { "metin": "Opsiyonel dallar için kesikli çizgi ekle", "bitti": false }
+          ]
+        },
+        {
+          "id": "d-3",
+          "ustId": "d-2",
+          "baslik": "Sağ Detay Paneli ve Filtreleme",
+          "tur": "ana",
+          "atananId": "k-1",
+          "not": "Seçilen düğüm sağ panelde düzenlenip localStorage ile kaydedilir.",
+          "altGorevler": [
+            { "metin": "Kişi filtresi ve alt görev işaretlemeyi bağla", "bitti": true },
+            { "metin": "Silme onay penceresini ekle", "bitti": false }
+          ]
+        },
+        {
+          "id": "d-4",
+          "ustId": "d-2",
+          "baslik": "JSON Dışa ve İçe Aktarım",
+          "tur": "opsiyonel",
+          "atananId": "k-3",
+          "not": "Ayarlar sayfasında yerel veri yedekleme ve sıfırlama desteği.",
+          "altGorevler": [
+            { "metin": "Blob ile JSON indirme akışını yaz", "bitti": false },
+            { "metin": "FileReader ile yedek geri yüklemeyi doğrula", "bitti": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p-2",
+      "baslik": "Bilgisayar Ağları Sunumu",
+      "aciklama": "TCP tıkanıklık denetimi ve yönlendirme algoritmaları ders sunumu hazırlığı.",
+      "teslimTarihi": "2026-12-29",
+      "dugumler": [
+        {
+          "id": "d-5",
+          "ustId": null,
+          "baslik": "Kaynak Araştırması",
+          "tur": "ana",
+          "atananId": "k-1",
+          "not": "Ders kitabındaki ilgili bölümler ve güncel RFC notları özetlenecek.",
+          "altGorevler": [
+            { "metin": "TCP Reno ve Cubic farklarını çıkar", "bitti": true },
+            { "metin": "Örnek paket akış diyagramlarını çiz", "bitti": false }
+          ]
+        },
+        {
+          "id": "d-6",
+          "ustId": "d-5",
+          "baslik": "Slayt Tasarımı",
+          "tur": "ana",
+          "atananId": "k-2",
+          "not": "On iki slayttan oluşan sade sunum taslağı hazırlanacak.",
+          "altGorevler": [
+            { "metin": "Giriş ve protokol karşılaştırma slaytlarını yaz", "bitti": false },
+            { "metin": "Kaynakça ve soru-cevap sayfasını ekle", "bitti": false }
+          ]
+        },
+        {
+          "id": "d-7",
+          "ustId": "d-5",
+          "baslik": "Wireshark Canlı Kayıt",
+          "tur": "opsiyonel",
+          "atananId": "k-3",
+          "not": "Zaman kalırsa kısa bir paket yakalama örneği eklenecek.",
+          "altGorevler": [
+            { "metin": "Örnek HTTP el sıkışma kaydı al", "bitti": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p-3",
+      "baslik": "Veritabanı Ödev Raporu",
+      "aciklama": "Üçüncü normal form dönüşümü, ER diyagramı ve örnek SQL sorgu raporu.",
+      "teslimTarihi": "2026-12-18",
+      "dugumler": [
+        {
+          "id": "d-8",
+          "ustId": null,
+          "baslik": "ER Diyagramı ve Normalizasyon",
+          "tur": "ana",
+          "atananId": "k-2",
+          "not": "Tüm varlıklar ve yabancı anahtar ilişkileri doğrulandı.",
+          "altGorevler": [
+            { "metin": "Tablo şemalarını 3NF seviyesine getir", "bitti": true },
+            { "metin": "İlişki diyagramını rapora ekle", "bitti": true }
+          ]
+        },
+        {
+          "id": "d-9",
+          "ustId": "d-8",
+          "baslik": "SQL Sorguları ve Teslim",
+          "tur": "ana",
+          "atananId": "k-1",
+          "not": "JOIN ve GROUP BY sorguları test edilip PDF olarak derlendi.",
+          "altGorevler": [
+            { "metin": "On adet sorgu çıktısını ekle", "bitti": true },
+            { "metin": "Rapor son okumasını tamamla", "bitti": true }
+          ]
+        }
+      ]
+    }
+  ],
+  "bildirimler": [
+    {
+      "id": "b-1",
+      "hedefUyeId": "k-1",
+      "mesaj": "Mert Kaya, 'Veri ve Dallı Harita' düğümünde iki alt görevi tamamladı.",
+      "tarih": "2026-12-20 14:30",
+      "okundu": false
+    },
+    {
+      "id": "b-2",
+      "hedefUyeId": "k-2",
+      "mesaj": "Aslı Bayram, 'CEN303 Web Final Projesi' içindeki 'Veri ve Dallı Harita' görevini size atadı.",
+      "tarih": "2026-12-19 11:15",
+      "okundu": true
+    }
+  ],
+  "ayarTercihleri": {
+    "eposta": "",
+    "mesaj": ""
+  }
+}
