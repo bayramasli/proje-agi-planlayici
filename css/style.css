@@ -400,7 +400,10 @@ textarea:focus-visible {
 
 .girdi:hover,
 .secim:hover,
-.metin-alani:hover {
+.metin-alani:hover,
+.girdi:focus,
+.secim:focus,
+.metin-alani:focus {
   border-color: var(--primary);
 }
 
