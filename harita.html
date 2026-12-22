@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dallı Harita — ProjeAğı</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/ortak.js" defer></script>
+  <script src="js/harita.js" defer></script>
+</head>
+<body>
+  <div class="uygulama-kabuk">
+    <div id="menuOrtu" class="menu-ortu gizli" aria-hidden="true"></div>
+
+    <aside id="yanMenu" class="yan-menu" aria-label="Ana menü">
+      <div>
+        <div class="yan-menu-ust">
+          <a href="index.html" class="marka-baglanti">
+            <img src="img/logo.svg" alt="ProjeAğı logosu">
+            <span>ProjeAğı</span>
+          </a>
+          <button type="button" id="menuKapatBtn" class="menu-kapat-btn" aria-label="Menüyü kapat">Kapat</button>
+        </div>
+
+        <nav aria-label="Sayfa gezintisi">
+          <ul class="gezinme-liste">
+            <li><a href="index.html" class="gezinme-baglanti">Projelerim</a></li>
+            <li><a href="plan.html" class="gezinme-baglanti">Proje Planı</a></li>
+            <li><a href="harita.html" class="gezinme-baglanti aktif" aria-current="page">Dallı Harita</a></li>
+            <li>
+              <a href="ekip.html" class="gezinme-baglanti">
+                <span>Ekip &amp; Roller</span>
+                <span id="menuBildirimRozet" class="bildirim-rozet gizli">0</span>
+              </a>
+            </li>
+            <li><a href="ayarlar.html" class="gezinme-baglanti">Ayarlar</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="yan-menu-alt">
+        <div>
+          <label for="aktifProfilSecim" class="profil-etiket">Aktif Profil (Demo)</label>
+          <select id="aktifProfilSecim" class="secim"></select>
+        </div>
+        <p id="aktifRolBilgi" class="rol-kucuk-bilgi"></p>
+        <button type="button" id="temaDegistirBtn" class="btn btn-kucuk">Karanlık Temaya Geç</button>
+      </div>
+    </aside>
+
+    <header class="ust-bar">
+      <div class="ust-bar-sol">
+        <button type="button" id="menuAcBtn" class="menu-ac-btn" aria-expanded="false" aria-controls="yanMenu" aria-label="Menüyü aç">&#9776;</button>
+        <a href="index.html" class="marka-baglanti">
+          <img src="img/logo.svg" alt="ProjeAğı logosu">
+          <span>ProjeAğı</span>
+        </a>
+      </div>
+      <span class="etiket">Dallı Harita</span>
+    </header>
+
+    <main class="ana-icerik">
+      <section class="sayfa-baslik-serit" aria-labelledby="haritaSayfaBaslik">
+        <div>
+          <h1 id="haritaSayfaBaslik">Dallı Harita</h1>
+          <p class="alt-aciklama">Düğümler arası ilişkileri kavisli bağlantılarla inceleyin ve sağ panelden düzenleyin.</p>
+        </div>
+        <div class="gorunum-gecis">
+          <a id="planGecisLink" href="plan.html" class="btn btn-kucuk gorunum-link">Metin Planı</a>
+          <a href="harita.html" class="btn btn-kucuk gorunum-link aktif" aria-current="page">Dallı Harita</a>
+        </div>
+      </section>
+
+      <section class="arac-cubugu" aria-label="Harita filtreleri">
+        <select id="haritaProjeSecim" class="secim arama-alani" aria-label="Proje seç"></select>
+        <select id="haritaUyeFiltre" class="secim arama-alani" aria-label="Kişiye göre filtrele"></select>
+        <div class="cizgi-aciklama" aria-label="Bağlantı çizgi açıklaması">
+          <span><span class="cizgi-ornek"></span>Ana Dal</span>
+          <span><span class="cizgi-ornek opsiyonel"></span>Opsiyonel Dal</span>
+        </div>
+      </section>
+
+      <div id="haritaYukleniyor" class="yukleniyor-kutu">
+        <div class="doner-simge" aria-hidden="true"></div>
+        <span>Dallı harita hazırlanıyor...</span>
+      </div>
+
+      <div id="haritaDurumMesaji" class="durum-mesaji gizli" role="status" aria-live="polite"></div>
+
+      <section class="harita-duzen" aria-label="Harita ve detay paneli">
+        <div>
+          <div id="haritaAlan" class="harita-alan">
+            <div id="haritaKapsayici" class="harita-kapsayici">
+              <svg id="haritaSvg" class="harita-svg" aria-hidden="true"></svg>
+              <div id="haritaSutunlar" class="harita-sutunlar"></div>
+            </div>
+          </div>
+
+          <div id="mobilAgac" class="mobil-agac" aria-label="Mobil görev ağacı listesi"></div>
+
+          <article id="haritaBosKutu" class="bos-durum gizli">
+            <img src="img/bos-durum.svg" alt="Bu projede görüntülenecek düğüm bulunamadı">
+            <h2>Görüntülenecek düğüm yok</h2>
+            <p class="alt-aciklama">Proje Planı sayfasından yeni bir görev bölümü ekleyebilirsiniz.</p>
+          </article>
+        </div>
+
+        <article id="detayPanel" class="detay-panel" aria-label="Düğüm detay paneli">
+          <h2>Düğüm Detayı</h2>
+          <p id="detayBosMetin" class="alt-aciklama">Ayrıntıları görmek ve düzenlemek için haritadan bir düğüm seçin.</p>
+
+          <div id="detayIcerik" class="gizli">
+            <form id="detayDuzenleForm" novalidate>
+              <div class="form-grup">
+                <label for="detayBaslikInput">Düğüm Başlığı</label>
+                <input type="text" id="detayBaslikInput" class="girdi" required minlength="3">
+                <span id="detayBaslikHata" class="alan-hata"></span>
+              </div>
+
+              <div class="form-grup">
+                <label for="detayAtananSecim">Atanan Kişi</label>
+                <select id="detayAtananSecim" class="secim"></select>
+              </div>
+
+              <div class="form-grup">
+                <label for="detayTurSecim">Dal Türü</label>
+                <select id="detayTurSecim" class="secim">
+                  <option value="ana">Ana Dal (Düz Çizgi)</option>
+                  <option value="opsiyonel">Opsiyonel Dal (Kesikli Çizgi)</option>
+                </select>
+              </div>
+
+              <div class="form-grup">
+                <label for="detayNotInput">Notlar</label>
+                <textarea id="detayNotInput" class="metin-alani"></textarea>
+              </div>
+
+              <button type="submit" id="detayKaydetBtn" class="btn btn-ana btn-kucuk">Değişiklikleri Kaydet</button>
+            </form>
+
+            <h3>Alt Görevler</h3>
+            <ul id="detayAltGorevListe" class="alt-gorev-liste"></ul>
+
+            <form id="detayYeniAltGorevForm" novalidate>
+              <div class="ekle-satir">
+                <input type="text" id="detayYeniAltGorevInput" class="girdi" required placeholder="Yeni alt görev yazın...">
+                <button type="submit" id="detayAltGorevEkleBtn" class="btn btn-ana btn-kucuk">Ekle</button>
+              </div>
+              <span id="detayAltGorevHata" class="alan-hata"></span>
+            </form>
+
+            <div class="satir-iki-buton">
+              <button type="button" id="altDalEkleAcBtn" class="btn btn-kucuk">+ Alt Dal Ekle</button>
+              <button type="button" id="dugumSilAcBtn" class="btn btn-tehlike btn-kucuk">Sil</button>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="sayfa-altbilgi">
+      <span>ProjeAğı — SVG Dallı Harita</span>
+      <span>Bağlantılar ekran boyutuna göre otomatik yeniden çizilir.</span>
+    </footer>
+  </div>
+
+  <div id="altDalModal" class="modal-kaplama gizli" role="dialog" aria-modal="true" aria-labelledby="altDalModalBaslik">
+    <div class="modal-kutu">
+      <h2 id="altDalModalBaslik">Alt Dal Ekle</h2>
+      <form id="altDalForm" novalidate>
+        <div class="form-grup">
+          <label for="altDalBaslik">Alt Dal Başlığı</label>
+          <input type="text" id="altDalBaslik" class="girdi" required minlength="3" placeholder="Örn: Arayüz Testleri">
+          <span id="altDalBaslikHata" class="alan-hata"></span>
+        </div>
+
+        <div class="form-grup">
+          <label for="altDalTur">Dal Türü</label>
+          <select id="altDalTur" class="secim">
+            <option value="ana">Ana Dal (Düz Çizgi)</option>
+            <option value="opsiyonel">Opsiyonel Dal (Kesikli Çizgi)</option>
+          </select>
+        </div>
+
+        <div class="form-grup">
+          <label for="altDalAtanan">Atanan Kişi</label>
+          <select id="altDalAtanan" class="secim"></select>
+        </div>
+
+        <div class="form-grup">
+          <label for="altDalNot">Not</label>
+          <textarea id="altDalNot" class="metin-alani" placeholder="Kısa açıklama..."></textarea>
+        </div>
+
+        <div class="modal-aksiyon">
+          <button type="button" id="altDalVazgecBtn" class="btn">Vazgeç</button>
+          <button type="submit" class="btn btn-ana">Alt Dal Ekle</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="silOnayModal" class="modal-kaplama gizli" role="dialog" aria-modal="true" aria-labelledby="silOnayBaslik">
+    <div class="modal-kutu">
+      <h2 id="silOnayBaslik">Düğümü Sil</h2>
+      <p id="silOnayMetin"></p>
+      <div class="modal-aksiyon">
+        <button type="button" id="silVazgecBtn" class="btn">Vazgeç</button>
+        <button type="button" id="silOnaylaBtn" class="btn btn-tehlike">Evet, Sil</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

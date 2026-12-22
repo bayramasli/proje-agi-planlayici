@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ayarlar — ProjeAğı</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/ortak.js" defer></script>
+  <script src="js/ayarlar.js" defer></script>
+</head>
+<body>
+  <div class="uygulama-kabuk">
+    <div id="menuOrtu" class="menu-ortu gizli" aria-hidden="true"></div>
+
+    <aside id="yanMenu" class="yan-menu" aria-label="Ana menü">
+      <div>
+        <div class="yan-menu-ust">
+          <a href="index.html" class="marka-baglanti">
+            <img src="img/logo.svg" alt="ProjeAğı logosu">
+            <span>ProjeAğı</span>
+          </a>
+          <button type="button" id="menuKapatBtn" class="menu-kapat-btn" aria-label="Menüyü kapat">Kapat</button>
+        </div>
+
+        <nav aria-label="Sayfa gezintisi">
+          <ul class="gezinme-liste">
+            <li><a href="index.html" class="gezinme-baglanti">Projelerim</a></li>
+            <li><a href="plan.html" class="gezinme-baglanti">Proje Planı</a></li>
+            <li><a href="harita.html" class="gezinme-baglanti">Dallı Harita</a></li>
+            <li>
+              <a href="ekip.html" class="gezinme-baglanti">
+                <span>Ekip &amp; Roller</span>
+                <span id="menuBildirimRozet" class="bildirim-rozet gizli">0</span>
+              </a>
+            </li>
+            <li><a href="ayarlar.html" class="gezinme-baglanti aktif" aria-current="page">Ayarlar</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="yan-menu-alt">
+        <div>
+          <label for="aktifProfilSecim" class="profil-etiket">Aktif Profil (Demo)</label>
+          <select id="aktifProfilSecim" class="secim"></select>
+        </div>
+        <p id="aktifRolBilgi" class="rol-kucuk-bilgi"></p>
+        <button type="button" id="temaDegistirBtn" class="btn btn-kucuk">Karanlık Temaya Geç</button>
+      </div>
+    </aside>
+
+    <header class="ust-bar">
+      <div class="ust-bar-sol">
+        <button type="button" id="menuAcBtn" class="menu-ac-btn" aria-expanded="false" aria-controls="yanMenu" aria-label="Menüyü aç">&#9776;</button>
+        <a href="index.html" class="marka-baglanti">
+          <img src="img/logo.svg" alt="ProjeAğı logosu">
+          <span>ProjeAğı</span>
+        </a>
+      </div>
+      <span class="etiket">Ayarlar</span>
+    </header>
+
+    <main class="ana-icerik">
+      <section class="sayfa-baslik-serit" aria-labelledby="ayarSayfaBaslik">
+        <div>
+          <h1 id="ayarSayfaBaslik">Ayarlar ve Veri Paylaşımı</h1>
+          <p class="alt-aciklama">Görünüm tercihini değiştirin, projelerinizi JSON olarak yedekleyin veya yerel not kaydedin.</p>
+        </div>
+      </section>
+
+      <div id="ayarDurumMesaji" class="durum-mesaji gizli" role="status" aria-live="polite"></div>
+
+      <section class="iki-sutun-izgara" aria-label="Görünüm ve veri yönetimi">
+        <article class="kart">
+          <h2>Görünüm</h2>
+          <p id="aktifTemaMetin" class="alt-aciklama">Şu an aydınlık tema etkin.</p>
+          <div class="satir-iki-buton">
+            <button type="button" id="ayarTemaBtn" class="btn btn-ana">Karanlık Moda Geç</button>
+          </div>
+        </article>
+
+        <article class="kart">
+          <h2>Veri Paylaşımı</h2>
+          <p class="alt-aciklama">Tüm proje, düğüm ve ekip verilerini JSON dosyası olarak indirip başka tarayıcıda içe aktarabilirsiniz.</p>
+
+          <div class="satir-iki-buton">
+            <button type="button" id="disaAktarBtn" class="btn btn-ana">Projeleri Dışa Aktar (.json)</button>
+            <button type="button" id="demoSifirlaBtn" class="btn btn-tehlike">Demo Veriyi Sıfırla</button>
+          </div>
+
+          <div class="form-grup ust-bosluk">
+            <label for="iceAktarInput">JSON İçe Aktar</label>
+            <input type="file" id="iceAktarInput" class="girdi" accept=".json">
+          </div>
+        </article>
+      </section>
+
+      <section aria-label="E-posta bildirim ve öneri formu">
+        <article class="kart">
+          <h2>E-posta Bildirim Tercihi &amp; Öneri</h2>
+          <p class="alt-aciklama">Bu form sunucuya veri göndermez; tercihiniz yalnızca yerel tarayıcı belleğine kaydedilir.</p>
+
+          <form id="ayarEpostaForm" novalidate>
+            <div class="form-grup">
+              <label for="ayarEposta">E-posta Adresiniz</label>
+              <input type="email" id="ayarEposta" class="girdi" required placeholder="ornek@ogrenci.edu.tr">
+              <span id="ayarEpostaHata" class="alan-hata"></span>
+            </div>
+
+            <div class="form-grup">
+              <label for="ayarMesaj">Bildirim Notu veya Öneri</label>
+              <textarea id="ayarMesaj" class="metin-alani" required minlength="10" placeholder="Hangi güncellemelerde özet almak istediğinizi veya önerinizi yazın..."></textarea>
+              <span id="ayarMesajHata" class="alan-hata"></span>
+            </div>
+
+            <button type="submit" id="ayarKaydetBtn" class="btn btn-ana">Tercihi Kaydet</button>
+          </form>
+        </article>
+      </section>
+    </main>
+
+    <footer class="sayfa-altbilgi">
+      <span>ProjeAğı — Ayarlar ve Yerel Yedekleme</span>
+      <span>JSON dışa/içe aktarım tamamen tarayıcı içinde gerçekleşir.</span>
+    </footer>
+  </div>
+
+  <div id="sifirlaModal" class="modal-kaplama gizli" role="dialog" aria-modal="true" aria-labelledby="sifirlaModalBaslik">
+    <div class="modal-kutu">
+      <h2 id="sifirlaModalBaslik">Demo Veriyi Sıfırla</h2>
+      <p>Yerel tarayıcıdaki tüm değişiklikler silinecek ve başlangıç demo projeleri yeniden yüklenecek. Emin misiniz?</p>
+      <div class="modal-aksiyon">
+        <button type="button" id="sifirlaVazgecBtn" class="btn">Vazgeç</button>
+        <button type="button" id="sifirlaOnaylaBtn" class="btn btn-tehlike">Evet, Sıfırla</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

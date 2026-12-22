@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proje Planı — ProjeAğı</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/ortak.js" defer></script>
+  <script src="js/plan.js" defer></script>
+</head>
+<body>
+  <div class="uygulama-kabuk">
+    <div id="menuOrtu" class="menu-ortu gizli" aria-hidden="true"></div>
+
+    <aside id="yanMenu" class="yan-menu" aria-label="Ana menü">
+      <div>
+        <div class="yan-menu-ust">
+          <a href="index.html" class="marka-baglanti">
+            <img src="img/logo.svg" alt="ProjeAğı logosu">
+            <span>ProjeAğı</span>
+          </a>
+          <button type="button" id="menuKapatBtn" class="menu-kapat-btn" aria-label="Menüyü kapat">Kapat</button>
+        </div>
+
+        <nav aria-label="Sayfa gezintisi">
+          <ul class="gezinme-liste">
+            <li><a href="index.html" class="gezinme-baglanti">Projelerim</a></li>
+            <li><a href="plan.html" class="gezinme-baglanti aktif" aria-current="page">Proje Planı</a></li>
+            <li><a href="harita.html" class="gezinme-baglanti">Dallı Harita</a></li>
+            <li>
+              <a href="ekip.html" class="gezinme-baglanti">
+                <span>Ekip &amp; Roller</span>
+                <span id="menuBildirimRozet" class="bildirim-rozet gizli">0</span>
+              </a>
+            </li>
+            <li><a href="ayarlar.html" class="gezinme-baglanti">Ayarlar</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="yan-menu-alt">
+        <div>
+          <label for="aktifProfilSecim" class="profil-etiket">Aktif Profil (Demo)</label>
+          <select id="aktifProfilSecim" class="secim"></select>
+        </div>
+        <p id="aktifRolBilgi" class="rol-kucuk-bilgi"></p>
+        <button type="button" id="temaDegistirBtn" class="btn btn-kucuk">Karanlık Temaya Geç</button>
+      </div>
+    </aside>
+
+    <header class="ust-bar">
+      <div class="ust-bar-sol">
+        <button type="button" id="menuAcBtn" class="menu-ac-btn" aria-expanded="false" aria-controls="yanMenu" aria-label="Menüyü aç">&#9776;</button>
+        <a href="index.html" class="marka-baglanti">
+          <img src="img/logo.svg" alt="ProjeAğı logosu">
+          <span>ProjeAğı</span>
+        </a>
+      </div>
+      <span class="etiket">Metin Planı</span>
+    </header>
+
+    <main class="ana-icerik">
+      <section class="sayfa-baslik-serit" aria-labelledby="planSayfaBaslik">
+        <div>
+          <h1 id="planSayfaBaslik">Proje Planı</h1>
+          <p class="alt-aciklama">Metin görünümünde yaptığınız tüm düzenlemeler dallı haritayla anında eşleşir.</p>
+        </div>
+        <div class="gorunum-gecis">
+          <a href="plan.html" class="btn btn-kucuk gorunum-link aktif" aria-current="page">Metin Planı</a>
+          <a id="haritaGecisLink" href="harita.html" class="btn btn-kucuk gorunum-link">Dallı Harita</a>
+        </div>
+      </section>
+
+      <section class="arac-cubugu" aria-label="Proje seçimi">
+        <label for="planProjeSecim">Aktif Proje:</label>
+        <select id="planProjeSecim" class="secim arama-alani"></select>
+      </section>
+
+      <div id="planYukleniyor" class="yukleniyor-kutu">
+        <div class="doner-simge" aria-hidden="true"></div>
+        <span>Proje planı yükleniyor...</span>
+      </div>
+
+      <div id="planDurumMesaji" class="durum-mesaji gizli" role="status" aria-live="polite"></div>
+
+      <section aria-label="Proje özeti düzenleme">
+        <article class="kart">
+          <h2>Proje Bilgileri</h2>
+          <form id="planGenelForm" novalidate>
+            <div class="form-grup">
+              <label for="planBaslikInput">Proje Başlığı</label>
+              <input type="text" id="planBaslikInput" class="girdi" required minlength="3">
+              <span id="planBaslikHata" class="alan-hata"></span>
+            </div>
+            <div class="form-grup">
+              <label for="planAciklamaInput">Proje Açıklaması</label>
+              <textarea id="planAciklamaInput" class="metin-alani"></textarea>
+            </div>
+            <button type="submit" id="planKaydetBtn" class="btn btn-ana">Değişiklikleri Kaydet</button>
+          </form>
+        </article>
+      </section>
+
+      <section aria-label="Görev bölümleri">
+        <h2>Görev Bölümleri</h2>
+        <div id="gorevBolumleri" class="plan-bolumler"></div>
+
+        <article id="planBosKutu" class="bos-durum gizli">
+          <img src="img/bos-durum.svg" alt="Bu projede henüz görev bölümü yok">
+          <h3>Henüz görev bölümü eklenmemiş</h3>
+          <p class="alt-aciklama">Aşağıdaki formu kullanarak ilk görev bölümünü oluşturabilirsiniz.</p>
+        </article>
+      </section>
+
+      <section aria-label="Yeni görev bölümü ekle">
+        <article class="kart">
+          <h2>+ Yeni Görev Bölümü</h2>
+          <form id="yeniBolumForm" novalidate>
+            <div class="form-grup">
+              <label for="yeniBolumBaslik">Görev Başlığı</label>
+              <input type="text" id="yeniBolumBaslik" class="girdi" required minlength="3" placeholder="Örn: Test ve Sunum Hazırlığı">
+              <span id="yeniBolumBaslikHata" class="alan-hata"></span>
+            </div>
+
+            <div class="iki-sutun-izgara">
+              <div class="form-grup">
+                <label for="yeniBolumUst">Bağlı Olduğu Üst Dal</label>
+                <select id="yeniBolumUst" class="secim"></select>
+              </div>
+              <div class="form-grup">
+                <label for="yeniBolumTur">Dal Türü</label>
+                <select id="yeniBolumTur" class="secim">
+                  <option value="ana">Ana Dal (Düz Çizgi)</option>
+                  <option value="opsiyonel">Opsiyonel Dal (Kesikli Çizgi)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grup">
+              <label for="yeniBolumAtanan">Atanan Kişi</label>
+              <select id="yeniBolumAtanan" class="secim"></select>
+            </div>
+
+            <div class="form-grup">
+              <label for="yeniBolumNot">Bölüm Notu</label>
+              <textarea id="yeniBolumNot" class="metin-alani" placeholder="Bu bölümde yapılacaklar için kısa açıklama..."></textarea>
+            </div>
+
+            <button type="submit" id="yeniBolumEkleBtn" class="btn btn-ana">Görev Bölümü Ekle</button>
+          </form>
+        </article>
+      </section>
+    </main>
+
+    <footer class="sayfa-altbilgi">
+      <span>ProjeAğı — Metin Planı Görünümü</span>
+      <span>Değişiklikler yerel tarayıcıda saklanır.</span>
+    </footer>
+  </div>
+</body>
+</html>

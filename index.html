@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projelerim — ProjeAğı</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/ortak.js" defer></script>
+  <script src="js/projeler.js" defer></script>
+</head>
+<body>
+  <div class="uygulama-kabuk">
+    <div id="menuOrtu" class="menu-ortu gizli" aria-hidden="true"></div>
+
+    <aside id="yanMenu" class="yan-menu" aria-label="Ana menü">
+      <div>
+        <div class="yan-menu-ust">
+          <a href="index.html" class="marka-baglanti">
+            <img src="img/logo.svg" alt="ProjeAğı logosu">
+            <span>ProjeAğı</span>
+          </a>
+          <button type="button" id="menuKapatBtn" class="menu-kapat-btn" aria-label="Menüyü kapat">Kapat</button>
+        </div>
+
+        <nav aria-label="Sayfa gezintisi">
+          <ul class="gezinme-liste">
+            <li><a href="index.html" class="gezinme-baglanti aktif" aria-current="page">Projelerim</a></li>
+            <li><a href="plan.html" class="gezinme-baglanti">Proje Planı</a></li>
+            <li><a href="harita.html" class="gezinme-baglanti">Dallı Harita</a></li>
+            <li>
+              <a href="ekip.html" class="gezinme-baglanti">
+                <span>Ekip &amp; Roller</span>
+                <span id="menuBildirimRozet" class="bildirim-rozet gizli">0</span>
+              </a>
+            </li>
+            <li><a href="ayarlar.html" class="gezinme-baglanti">Ayarlar</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="yan-menu-alt">
+        <div>
+          <label for="aktifProfilSecim" class="profil-etiket">Aktif Profil (Demo)</label>
+          <select id="aktifProfilSecim" class="secim"></select>
+        </div>
+        <p id="aktifRolBilgi" class="rol-kucuk-bilgi"></p>
+        <button type="button" id="temaDegistirBtn" class="btn btn-kucuk">Karanlık Temaya Geç</button>
+      </div>
+    </aside>
+
+    <header class="ust-bar">
+      <div class="ust-bar-sol">
+        <button type="button" id="menuAcBtn" class="menu-ac-btn" aria-expanded="false" aria-controls="yanMenu" aria-label="Menüyü aç">&#9776;</button>
+        <a href="index.html" class="marka-baglanti">
+          <img src="img/logo.svg" alt="ProjeAğı logosu">
+          <span>ProjeAğı</span>
+        </a>
+      </div>
+      <span class="etiket">CEN303 Final</span>
+    </header>
+
+    <main class="ana-icerik">
+      <section class="sayfa-baslik-serit" aria-labelledby="sayfaBaslik">
+        <div>
+          <h1 id="sayfaBaslik">Projelerim</h1>
+          <p class="alt-aciklama">Öğrenci projelerini metin planı ve dallı harita olarak tek yerden takip edin.</p>
+        </div>
+        <button type="button" id="yeniProjeAcBtn" class="btn btn-ana">+ Yeni Proje</button>
+      </section>
+
+      <div class="demo-uyari">
+        Yerel Demo: Roller ve bildirimler güvenlik amaçlı değil, aynı tarayıcıda arayüz davranışını göstermek içindir.
+      </div>
+
+      <section class="arac-cubugu" aria-label="Proje arama ve filtreleme">
+        <input type="search" id="projeAramaInput" class="girdi arama-alani" placeholder="Proje veya görev ara..." aria-label="Proje veya görev ara">
+        <div class="filtre-grubu" role="group" aria-label="Durum filtresi">
+          <button type="button" class="btn btn-kucuk filtre-btn aktif" data-filtre="tumu">Tümü</button>
+          <button type="button" class="btn btn-kucuk filtre-btn" data-filtre="suruyor">Sürüyor</button>
+          <button type="button" class="btn btn-kucuk filtre-btn" data-filtre="tamamlandi">Tamamlandı</button>
+        </div>
+      </section>
+
+      <div id="durumMesaji" class="durum-mesaji gizli" role="status" aria-live="polite"></div>
+
+      <section aria-label="Proje listesi">
+        <div id="yukleniyorKutu" class="yukleniyor-kutu">
+          <div class="doner-simge" aria-hidden="true"></div>
+          <span>Projeler yükleniyor...</span>
+        </div>
+
+        <div id="hataKutu" class="durum-mesaji hata gizli" role="alert"></div>
+
+        <div id="projeListesi" class="proje-listesi"></div>
+
+        <article id="bosDurumKutu" class="bos-durum gizli">
+          <img src="img/bos-durum.svg" alt="Eşleşen proje bulunamadı">
+          <h2>Eşleşen proje bulunamadı</h2>
+          <p class="alt-aciklama">Arama terimini değiştirin veya filtreyi temizleyerek tüm projeleri görün.</p>
+          <button type="button" id="filtreTemizleBtn" class="btn btn-ana">Filtreyi Temizle</button>
+        </article>
+      </section>
+    </main>
+
+    <footer class="sayfa-altbilgi">
+      <span>ProjeAğı — Öğrenci Projeleri Planlama Uygulaması</span>
+      <span>Yerel tarayıcı depolaması (localStorage) ile çalışır.</span>
+    </footer>
+  </div>
+
+  <div id="yeniProjeModal" class="modal-kaplama gizli" role="dialog" aria-modal="true" aria-labelledby="yeniProjeModalBaslik">
+    <div class="modal-kutu">
+      <h2 id="yeniProjeModalBaslik">Yeni Proje Oluştur</h2>
+      <form id="yeniProjeForm" novalidate>
+        <div class="form-grup">
+          <label for="projeBaslik">Proje Adı</label>
+          <input type="text" id="projeBaslik" name="projeBaslik" class="girdi" required minlength="3" placeholder="Örn: Mobil Uygulama Prototipi">
+          <span id="projeBaslikHata" class="alan-hata"></span>
+        </div>
+
+        <div class="form-grup">
+          <label for="projeAciklama">Kısa Açıklama</label>
+          <textarea id="projeAciklama" name="projeAciklama" class="metin-alani" required minlength="10" placeholder="Projenin kapsamını kısaca açıklayın..."></textarea>
+          <span id="projeAciklamaHata" class="alan-hata"></span>
+        </div>
+
+        <div class="form-grup">
+          <label for="projeTeslim">Teslim Tarihi</label>
+          <input type="date" id="projeTeslim" name="projeTeslim" class="girdi" required>
+          <span id="projeTeslimHata" class="alan-hata"></span>
+        </div>
+
+        <div class="modal-aksiyon">
+          <button type="button" id="yeniProjeVazgecBtn" class="btn">Vazgeç</button>
+          <button type="submit" class="btn btn-ana">Projeyi Oluştur</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
